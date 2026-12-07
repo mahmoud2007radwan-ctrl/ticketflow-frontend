@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TicketFlow</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <script src="js/theme-init.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+
+<body>
+  <div class="shell" id="shell" hidden>
+    <aside class="sidebar" id="sidebar" aria-label="Primary">
+      <div class="sidebar-head">
+        <a class="brand" href="#/dashboard"><span class="brand-mark"><svg viewBox="0 0 24 24" width="18" height="18"
+              fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M4 7.5A1.5 1.5 0 0 1 5.5 6h13A1.5 1.5 0 0 1 20 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 16.5V14a2 2 0 0 0 0-4V7.5Z" />
+              <path d="M14 6.5v11" stroke-dasharray="1.6 2.4" />
+            </svg></span><span class="brand-name">TicketFlow</span></a>
+        <button type="button" class="icon-btn sidebar-collapse" data-sidebar-collapse aria-label="Collapse sidebar"><i
+            class="bi bi-layout-sidebar-inset"></i></button>
+      </div>
+      <nav class="nav" id="nav"></nav>
+      <div class="sidebar-foot" id="side-foot"></div>
+    </aside>
+    <div class="shell-backdrop" data-sidebar-close></div>
+    <div class="shell-main">
+      <header class="topbar">
+        <button type="button" class="icon-btn topbar-menu" data-sidebar-toggle aria-label="Open navigation"
+          aria-expanded="false"><i class="bi bi-list"></i></button>
+        <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch theme"><i
+              class="bi bi-moon-stars theme-icon-moon"></i><i class="bi bi-sun theme-icon-sun"></i></button>
+          <div class="dropdown" data-dropdown>
+            <button type="button" class="icon-btn" data-dropdown-trigger aria-haspopup="true" aria-expanded="false"
+              aria-label="Notifications"><i class="bi bi-bell"></i><span class="icon-badge"
+                id="notif-badge">3</span></button>
+            <div class="menu notif-panel" data-dropdown-menu hidden>
+              <div class="notif-head"><span class="notif-title">Notifications</span><button type="button"
+                  class="link-btn" id="mark-read">Mark all as read</button></div>
+              <div class="notif-list" id="notif-list"></div>
+            </div>
+          </div>
+          <div class="dropdown" data-dropdown>
+            <button type="button" class="user-trigger" data-dropdown-trigger aria-haspopup="true" aria-expanded="false"
+              aria-label="Account menu"><span class="avatar avatar-sm" id="top-avatar"></span><i
+                class="bi bi-chevron-down"></i></button>
+            <div class="menu" data-dropdown-menu hidden id="user-menu"></div>
+          </div>
+        </div>
+      </header>
+      <main class="content" id="view"></main>
+    </div>
+  </div>
+
+  <div class="auth" id="auth" hidden>
+    <aside class="auth-aside">
+      <a class="brand brand-on-dark" href="#/login"><span class="brand-mark"><i
+            class="bi bi-ticket-detailed"></i></span><span class="brand-name">TicketFlow</span></a>
+      <div class="auth-aside-body">
+        <h2>Every request gets an owner and an answer.</h2>
+        <p>Open a ticket, follow it from first message to resolution, and always know who is working on it.</p>
+        <ul class="auth-points">
+          <li><i class="bi bi-person-check"></i><span>Clear ownership: every ticket is assigned to a support
+              agent.</span></li>
+          <li><i class="bi bi-chat-left-text"></i><span>One conversation per ticket, with the full history.</span></li>
+          <li><i class="bi bi-bell"></i><span>Notifications when something changes.</span></li>
+        </ul>
+      </div>
+      <p class="auth-aside-foot">&copy; 2026 TicketFlow</p>
+    </aside>
+    <main class="auth-main">
+      <button type="button" class="icon-btn auth-theme" data-theme-toggle aria-label="Switch theme"><i
+          class="bi bi-moon-stars theme-icon-moon"></i><i class="bi bi-sun theme-icon-sun"></i></button>
+      <div class="auth-card" id="auth-view"></div>
+    </main>
+  </div>
+
+  <div class="progress-line" id="progress-line" hidden></div>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <div class="modal-overlay" id="confirm-modal" hidden>
+    <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title"
+      aria-describedby="confirm-text">
+      <div class="modal-body">
+        <h2 class="modal-title" id="confirm-title"></h2>
+        <p class="modal-text" id="confirm-text"></p>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary" data-modal-cancel>Cancel</button><button
+          type="button" class="btn btn-danger" data-modal-confirm>Confirm</button></div>
+    </div>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script src="js/forms.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,260 @@
+ */
+
+:root {
+    --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* Surfaces */
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --surface-2: #f9fafb;
+    --surface-hover: #f3f4f7;
+    --sidebar-bg: #eff1f5;
+    --border: #e4e7ec;
+    --border-strong: #d0d5dd;
+
+    /* Text */
+    --text: #11151c;
+    --text-2: #475162;
+    --text-3: #778194;
+
+    /* Accent */
+    --accent: #2b45d6;
+    --accent-hover: #2237b3;
+    --accent-soft: #eaeefd;
+    --accent-text: #2237b3;
+    --on-accent: #ffffff;
+    --focus: rgba(43, 69, 214, 0.35);
+
+    /* Feedback */
+    --danger: #c4261d;
+    --danger-hover: #a51e16;
+    --danger-soft: #fdeceb;
+    --danger-border: #f4c4c1;
+
+    /* Ticket status */
+    --st-open: #1f5fbf;
+    --st-open-bg: #e6f0fd;
+    --st-assigned: #6a3fc4;
+    --st-assigned-bg: #f0eafc;
+    --st-inprogress: #9a5806;
+    --st-inprogress-bg: #fdf0d9;
+    --st-resolved: #19764a;
+    --st-resolved-bg: #e0f5ea;
+    --st-closed: #5b6475;
+    --st-closed-bg: #eceff3;
+
+    /* Ticket priority */
+    --pr-low: #8b94a5;
+    --pr-medium: #3a74d1;
+    --pr-high: #d9730d;
+    --pr-critical: #c4261d;
+
+    /* Shape and elevation */
+    --r-sm: 6px;
+    --r-md: 8px;
+    --r-lg: 12px;
+    --shadow-pop: 0 10px 30px rgba(16, 24, 40, 0.14), 0 1px 3px rgba(16, 24, 40, 0.08);
+
+    /* Layout */
+    --sidebar-w: 248px;
+    --topbar-h: 56px;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+    color-scheme: light;
+}
+
+[data-theme="dark"] {
+    --bg: #0d1015;
+    --surface: #14181f;
+    --surface-2: #181d25;
+    --surface-hover: #1b212a;
+    --sidebar-bg: #0a0d11;
+    --border: #232a35;
+    --border-strong: #303846;
+
+    --text: #e8ebf0;
+    --text-2: #a6aebd;
+    --text-3: #7a8495;
+
+    --accent: #7686f5;
+    --accent-hover: #8e9bf8;
+    --accent-soft: rgba(118, 134, 245, 0.14);
+    --accent-text: #a6b0fb;
+    --on-accent: #0b0e18;
+    --focus: rgba(118, 134, 245, 0.45);
+
+    --danger: #f0615a;
+    --danger-hover: #f58983;
+    --danger-soft: rgba(240, 97, 90, 0.12);
+    --danger-border: rgba(240, 97, 90, 0.35);
+
+    --st-open: #7fb0f5;
+    --st-open-bg: rgba(79, 140, 230, 0.16);
+    --st-assigned: #b79af0;
+    --st-assigned-bg: rgba(150, 110, 230, 0.16);
+    --st-inprogress: #f0b45a;
+    --st-inprogress-bg: rgba(230, 160, 50, 0.16);
+    --st-resolved: #5fd49a;
+    --st-resolved-bg: rgba(60, 190, 130, 0.15);
+    --st-closed: #a3acbc;
+    --st-closed-bg: rgba(140, 150, 170, 0.14);
+
+    --pr-low: #77818f;
+    --pr-medium: #6aa0ee;
+    --pr-high: #f09a3e;
+    --pr-critical: #f0615a;
+
+    --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.04);
+
+    color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+    margin: 0;
+}
+
+ul,
+ol {
+    padding: 0;
+    list-style: none;
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    line-height: 1.25;
+}
+
+h1 {
+    font-size: 22px;
+}
+
+h2 {
+    font-size: 14px;
+}
+
+a {
+    color: var(--accent-text);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+code {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    background: var(--surface-hover);
+    padding: 1px 6px;
+    border-radius: 4px;
+}
+
+::selection {
+    background: var(--accent-soft);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.text-2 {
+    color: var(--text-2);
+}
+
+.text-3 {
+    color: var(--text-3);
+}
+
+.text-danger {
+    color: var(--danger);
+}
+
+.muted {
+    color: var(--text-2);
+}
+
+.nowrap {
+    white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+}

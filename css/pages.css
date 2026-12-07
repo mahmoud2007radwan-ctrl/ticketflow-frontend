@@ -1,0 +1,405 @@
+
+/* ---------- Dashboard ---------- */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 1px;
+    margin-bottom: 20px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    overflow: hidden;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 16px 18px;
+    background: var(--surface);
+}
+
+.stat-label {
+    color: var(--text-2);
+    font-weight: 500;
+}
+
+.stat-value {
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-hint {
+    font-size: 12.5px;
+    color: var(--text-3);
+}
+
+.dash-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+
+@media (max-width: 1100px) {
+    .dash-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Status distribution: one segmented bar */
+.segbar {
+    display: flex;
+    gap: 2px;
+    height: 12px;
+}
+
+.segbar-part {
+    flex: 0 0 var(--w);
+    min-width: 6px;
+    background: var(--c);
+    border-radius: 3px;
+    transition: flex-basis 0.7s var(--ease);
+}
+
+.js [data-chart]:not(.is-ready) .segbar-part {
+    flex-basis: 0;
+    min-width: 0;
+}
+
+.legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px 20px;
+    margin-top: 18px;
+}
+
+.legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--c);
+    flex: none;
+}
+
+.legend-label {
+    color: var(--text-2);
+}
+
+.legend-value {
+    margin-left: auto;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Tickets created per day */
+.columns {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 10px;
+    align-items: end;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.column-value {
+    font-size: 12.5px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-2);
+}
+
+.column-bar {
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    max-width: 44px;
+    height: 110px;
+    background: var(--surface-hover);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.column-fill {
+    display: block;
+    width: 100%;
+    height: var(--h);
+    min-height: 2px;
+    background: var(--accent);
+    border-radius: 4px 4px 0 0;
+    transition: height 0.7s var(--ease);
+}
+
+.js [data-chart]:not(.is-ready) .column-fill {
+    height: 0;
+    min-height: 0;
+}
+
+.column-label {
+    font-size: 12px;
+    color: var(--text-3);
+}
+
+/* Horizontal bars */
+.bars {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.bars li {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr) 28px;
+    align-items: center;
+    gap: 10px;
+}
+
+.bars-label {
+    color: var(--text-2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bars-track {
+    height: 8px;
+    background: var(--surface-hover);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.bars-fill {
+    display: block;
+    width: var(--w);
+    height: 100%;
+    background: var(--bar, var(--accent));
+    border-radius: 4px;
+    transition: width 0.7s var(--ease);
+}
+
+.js [data-chart]:not(.is-ready) .bars-fill {
+    width: 0;
+}
+
+.bars-value {
+    text-align: right;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+.bars-neutral {
+    --bar: var(--text-3);
+}
+
+.tone-low {
+    --bar: var(--pr-low);
+}
+
+.tone-medium {
+    --bar: var(--pr-medium);
+}
+
+.tone-high {
+    --bar: var(--pr-high);
+}
+
+.tone-critical {
+    --bar: var(--pr-critical);
+}
+
+.bars+.hint {
+    margin-top: 14px;
+}
+
+/* Activity feed */
+.feed li {
+    display: flex;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.feed li:last-child {
+    border-bottom: 0;
+}
+
+.feed-body {
+    min-width: 0;
+    line-height: 1.4;
+}
+
+.feed-time {
+    font-size: 12.5px;
+    color: var(--text-3);
+}
+
+/* ---------- Ticket details ---------- */
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-2);
+    font-weight: 500;
+}
+
+.back-link:hover {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.title-row h1 {
+    overflow-wrap: anywhere;
+}
+
+.meta-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.meta-text {
+    color: var(--text-2);
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 16px;
+    align-items: start;
+}
+
+@media (max-width: 1000px) {
+    .details-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.thread {
+    display: flex;
+    flex-direction: column;
+}
+
+.message {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.message-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.message-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.message-time {
+    margin-left: auto;
+    font-size: 12.5px;
+    color: var(--text-3);
+}
+
+.reply-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    background: var(--surface-2);
+    border-radius: 0 0 var(--r-md) var(--r-md);
+}
+
+.reply-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* ---------- Settings and admin splits ---------- */
+
+.settings-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+
+.split-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+
+@media (max-width: 1000px) {
+
+    .settings-grid,
+    .split-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ---------- Status pages (403, 404, errors) ---------- */
+
+.status-page {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    max-width: 520px;
+    padding: 48px 0;
+}
+
+.status-code {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--accent-text);
+    background: var(--accent-soft);
+    padding: 2px 10px;
+    border-radius: 4px;
+}
+
+.status-page h1 {
+    font-size: 26px;
+    letter-spacing: -0.02em;
+}
+
+.status-page p {
+    color: var(--text-2);
+}
+
+.status-ref code {
+    word-break: break-all;
+}
+
+.status-actions {
+    margin-top: 8px;
+}
